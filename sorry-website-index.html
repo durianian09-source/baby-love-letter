@@ -1,0 +1,472 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f3ee">
+  <title>For My Baby Girl ❤️</title>
+
+  <style>
+    :root {
+      --paper: #fbf8f3;
+      --ink: #292c35;
+      --muted: #777985;
+      --accent: #b96f68;
+      --accent-dark: #96524d;
+      --line: #e9dfd7;
+      --white: #fff;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 15%, rgba(185,111,104,.10), transparent 27rem),
+        radial-gradient(circle at 88% 80%, rgba(206,176,147,.17), transparent 25rem),
+        var(--paper);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    button { font: inherit; }
+
+    .page {
+      width: min(100% - 36px, 980px);
+      margin: 0 auto;
+      padding: 30px 0 56px;
+    }
+
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+      font: 11px/1.4 Arial, sans-serif;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+
+    .topline span:last-child { color: var(--accent-dark); }
+
+    .hero {
+      min-height: 76vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 65px 12px 55px;
+    }
+
+    .hero-inner { max-width: 700px; }
+
+    .eyebrow {
+      color: var(--accent-dark);
+      font: 12px Arial, sans-serif;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 20px 0 18px;
+      font-size: clamp(3rem, 8vw, 6.6rem);
+      line-height: .98;
+      font-weight: 400;
+      letter-spacing: -.055em;
+    }
+
+    h1 em {
+      color: var(--accent);
+      font-weight: 400;
+    }
+
+    .intro {
+      max-width: 510px;
+      margin: 0 auto;
+      color: var(--muted);
+      font: 16px/1.8 Arial, sans-serif;
+    }
+
+    .envelope-wrap {
+      margin: 48px auto 28px;
+      width: 170px;
+      height: 120px;
+      position: relative;
+    }
+
+    .envelope {
+      position: absolute;
+      inset: 18px 0 0;
+      background: #e8c9bd;
+      border-radius: 5px;
+      box-shadow: 0 16px 35px rgba(91,55,47,.13);
+      overflow: hidden;
+    }
+
+    .envelope:before,
+    .envelope:after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      z-index: 2;
+    }
+
+    .envelope:before {
+      left: 0;
+      border-width: 62px 85px 0;
+      border-color: #f0d9d0 transparent transparent;
+    }
+
+    .envelope:after {
+      right: 0;
+      border-width: 0 85px 62px;
+      border-color: transparent transparent #dfb9ac;
+    }
+
+    .flap {
+      position: absolute;
+      top: 18px;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 85px solid transparent;
+      border-right: 85px solid transparent;
+      border-top: 62px solid #d8aa9d;
+      transform-origin: top;
+      z-index: 3;
+      transition: transform .7s ease;
+    }
+
+    .seal {
+      position: absolute;
+      z-index: 4;
+      top: 58px;
+      left: 69px;
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: white;
+      background: var(--accent);
+      font-size: 15px;
+      box-shadow: 0 3px 9px rgba(91,55,47,.2);
+    }
+
+    .envelope.open .flap {
+      transform: rotateX(180deg);
+    }
+
+    .envelope.open .seal {
+      opacity: 0;
+      transition: opacity .2s;
+    }
+
+    .primary {
+      border: 0;
+      border-radius: 999px;
+      padding: 15px 25px;
+      cursor: pointer;
+      color: white;
+      background: var(--accent);
+      font: 600 13px Arial, sans-serif;
+      letter-spacing: .04em;
+      box-shadow: 0 8px 20px rgba(185,111,104,.22);
+      transition: transform .2s, background .2s;
+    }
+
+    .primary:hover {
+      transform: translateY(-2px);
+      background: var(--accent-dark);
+    }
+
+    .primary:disabled {
+      cursor: default;
+    }
+
+    .hint {
+      margin-top: 14px;
+      color: #9a9694;
+      font: 11px Arial, sans-serif;
+    }
+
+    .letter {
+      max-width: 690px;
+      margin: 0 auto;
+      padding: clamp(28px, 6vw, 58px);
+      background: rgba(255,255,255,.78);
+      border: 1px solid var(--line);
+      box-shadow: 0 22px 70px rgba(73,53,42,.07);
+      border-radius: 5px;
+      opacity: 0;
+      transform: translateY(22px);
+      max-height: 0;
+      overflow: hidden;
+      transition:
+        opacity .7s ease,
+        transform .7s ease,
+        max-height 1.4s ease;
+    }
+
+    .letter.visible {
+      opacity: 1;
+      transform: translateY(0);
+      max-height: 2200px;
+    }
+
+    .letter-label {
+      color: var(--accent-dark);
+      font: 11px Arial, sans-serif;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 400;
+      margin: 16px 0 25px;
+    }
+
+    .letter p {
+      color: #555660;
+      font-size: 17px;
+      line-height: 1.9;
+      margin: 0 0 18px;
+    }
+
+    .signature {
+      margin-top: 32px !important;
+      color: var(--ink) !important;
+      font-style: italic;
+    }
+
+    .closing {
+      text-align: center;
+      padding: 90px 10px 25px;
+    }
+
+    .closing h2 { margin-bottom: 12px; }
+
+    .closing p {
+      color: var(--muted);
+      font: 14px/1.8 Arial, sans-serif;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 55px;
+      color: #aaa19b;
+      font: 10px Arial, sans-serif;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .heart { color: var(--accent); }
+
+    @media (max-width: 560px) {
+      .page {
+        width: min(100% - 26px, 980px);
+      }
+
+      .topline { font-size: 9px; }
+
+      .hero {
+        min-height: 80vh;
+        padding-top: 45px;
+      }
+
+      .intro { font-size: 14px; }
+
+      .letter p { font-size: 15px; }
+
+      .footer {
+        text-align: center;
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+
+    <div class="topline">
+      <span>A letter from your baby boy</span>
+      <span>Always, with love</span>
+    </div>
+
+    <section class="hero">
+      <div class="hero-inner">
+
+        <div class="eyebrow">A little something for you</div>
+
+        <h1>
+          For my<br>
+          <em>baby girl.</em>
+        </h1>
+
+        <p class="intro">
+          There are things I sometimes struggle to put into words.
+          But I never want that to stop me from telling you how much
+          you mean to me. So here's a little letter, straight from my heart.
+        </p>
+
+        <div class="envelope-wrap" aria-hidden="true">
+          <div class="envelope" id="envelope">
+            <div class="flap"></div>
+            <div class="seal">♥</div>
+          </div>
+        </div>
+
+        <button class="primary" id="openLetter" type="button">
+          Read my message
+        </button>
+
+        <div class="hint">
+          A little note, written with love
+        </div>
+
+      </div>
+    </section>
+
+    <section class="letter" id="letter" aria-hidden="true">
+
+      <div class="letter-label">A letter from your baby boy</div>
+
+      <h2>My Baby,</h2>
+
+      <p>
+        I want to start by saying that I'm sorry if I made you feel
+        like you had to explain or defend yourself earlier.
+        That was never what I wanted, baby.
+      </p>
+
+      <p>
+        When I told you that I felt left out, I wasn't trying to
+        accuse you of intentionally sharing that moment with others
+        instead of me. I understand now that Ma'am Marielle was the
+        one who shared the story. I guess I just felt a little jealous
+        because I was looking forward to hearing it from you first.
+      </p>
+
+      <p>
+        Baby, I want you to know that I am still learning how to
+        communicate my feelings properly. Sometimes I struggle
+        with expressing what I feel without making it sound like
+        something you've done wrong. And I'm sorry for the times
+        I fall short in that regard.
+      </p>
+
+      <p>
+        I never want you to feel that you have to limit your happiness,
+        your stories, or your experiences with other people just
+        because of me. I want you to enjoy those little moments,
+        laugh with your friends, and make beautiful memories.
+        I don't want you to feel restricted in loving the people
+        around you.
+      </p>
+
+      <p>
+        At the same time, I hope we can continue being honest
+        with each other, even about the little things that make
+        us feel vulnerable. I want us to be comfortable sharing
+        our feelings without being afraid of misunderstanding
+        one another.
+      </p>
+
+      <p>
+        Baby, I don't want us to become two people who are afraid
+        to speak because we might upset each other. I want us to
+        become two people who know how to listen, understand,
+        and reassure one another even when things aren't easy.
+      </p>
+
+      <p>
+        I love you, baby. And I hope you never forget that my
+        intention is always to grow with you, not against you.
+        I don't expect us to understand everything immediately,
+        but I will always want to try.
+      </p>
+
+      <p>
+        Thank you for being part of my life, for sharing your
+        little stories with me, and for allowing me to be part
+        of your world. Even the simplest things you tell me
+        make me happy because they come from you.
+      </p>
+
+      <p>
+        I will always choose to court you, understand you,
+        and love you. Not just when everything is easy,
+        but even during the moments when we still have
+        so much to learn about each other.
+      </p>
+
+      <p class="signature">
+        Always yours,<br>
+        Your Baby Boy. ❤️
+      </p>
+
+    </section>
+
+    <section class="closing">
+      <h2>Still choosing us.</h2>
+
+      <p>
+        More stories to share, more memories to make,<br>
+        more lessons to learn, and more love to give.<br>
+        Always with God at the center of it all.
+      </p>
+    </section>
+
+    <footer class="footer">
+      <span>Made with love</span>
+      <span class="heart">♥</span>
+      <span>Always and forever</span>
+    </footer>
+
+  </main>
+
+  <script>
+    const button = document.getElementById('openLetter');
+    const letter = document.getElementById('letter');
+    const envelope = document.getElementById('envelope');
+
+    button.addEventListener('click', () => {
+      envelope.classList.add('open');
+
+      letter.classList.add('visible');
+      letter.setAttribute('aria-hidden', 'false');
+
+      button.textContent = 'Message opened';
+      button.disabled = true;
+      button.style.opacity = '.7';
+
+      setTimeout(() => {
+        letter.scrollIntoView({
+          behavior: 'smooth',
+          block: 'center'
+        });
+      }, 250);
+    });
+  </script>
+
+</body>
+</html>
